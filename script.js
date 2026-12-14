@@ -10,13 +10,48 @@ function init(){
   const due = new Date(today); due.setDate(due.getDate()+30); $("dueDate").value = iso(due);
   $("invoiceNumber").value = `PM-${today.getFullYear()}-001`;
   $("otherCharges").value = "0";
+  document.title = `${COMPANY_CONFIG.name || "People-Mint"} | Invoice Generator`;
+  $("companyNameHeader").textContent = COMPANY_CONFIG.name || "People-Mint";
+  $("appFooterCompanyName").textContent = COMPANY_CONFIG.name || "People-Mint";
+  $("companyTaglineHeader").textContent = COMPANY_CONFIG.tagline || "";
   $("previewCompanyName").textContent = COMPANY_CONFIG.name || "People-Mint";
-  $("previewFooterCompany").textContent = COMPANY_CONFIG.name || "People-Mint";
-  $("previewSignatory").textContent = COMPANY_CONFIG.signatory || "Authorised Signatory";
+  $("previewInvoiceTagline").textContent = COMPANY_CONFIG.tagline || "";
+  $("previewFooterCompany").textContent = COMPANY_CONFIG.legalName || COMPANY_CONFIG.name || "Company Name";
+  $("previewSignatory").textContent = COMPANY_CONFIG.signatoryName || "Authorised Signatory";
+  const signatoryDesignation = $("previewSignatoryDesignation");
+  signatoryDesignation.textContent = String(COMPANY_CONFIG.signatoryDesignation || "").trim();
+  signatoryDesignation.hidden = !signatoryDesignation.textContent;
   const contact = [COMPANY_CONFIG.address, COMPANY_CONFIG.phone, COMPANY_CONFIG.email, COMPANY_CONFIG.pan ? `PAN: ${COMPANY_CONFIG.pan}` : "", COMPANY_CONFIG.gstin ? `Company GSTIN: ${COMPANY_CONFIG.gstin}` : "", COMPANY_CONFIG.msme ? `MSME: ${COMPANY_CONFIG.msme}` : ""].filter(Boolean).join("\n");
   $("companyContactPreview").textContent = contact;
-  $("previewBankDetails").textContent = COMPANY_CONFIG.bankDetails || "Please contact the company for payment details.";
-  if(COMPANY_CONFIG.logoPath) $("logoArea").innerHTML = `<img src="${COMPANY_CONFIG.logoPath}" alt="People-Mint HR Consulting Services logo">`;
+  [
+    ["previewCompanyGstin", COMPANY_CONFIG.gstin],
+    ["previewCompanyPan", COMPANY_CONFIG.pan],
+    ["previewCompanyMsme", COMPANY_CONFIG.msme],
+    ["previewStateCode", COMPANY_CONFIG.stateCode],
+    ["previewLut", COMPANY_CONFIG.lut],
+    ["previewCompanyCity", COMPANY_CONFIG.city]
+  ].forEach(([id, value]) => { $(id).textContent = String(value || "").trim() || "—"; });
+  $("previewBeneficiary").textContent = String(COMPANY_CONFIG.beneficiaryName || "").trim() || "—";
+  $("previewBankDetails").textContent = [
+    COMPANY_CONFIG.bankName || "—",
+    COMPANY_CONFIG.bankBranch || "—",
+    `Account No.: ${COMPANY_CONFIG.bankAccount || "—"}`,
+    `IFSC Code: ${COMPANY_CONFIG.bankIfsc || "—"}`
+  ].join(" · ");
+  const stampPath = String(COMPANY_CONFIG.stampImage || "").trim();
+  const stampImage = $("previewStampImage");
+  if (stampPath) {
+    stampImage.src = stampPath;
+    stampImage.alt = `${COMPANY_CONFIG.legalName || COMPANY_CONFIG.name || "Company"} stamp or signature`;
+    stampImage.hidden = false;
+  }
+  const logoPath = String(COMPANY_CONFIG.logoPath || "").trim();
+  if (logoPath) {
+    const logoImage = document.createElement("img");
+    logoImage.src = logoPath;
+    logoImage.alt = `${COMPANY_CONFIG.name || "Company"} logo`;
+    $("logoArea").replaceChildren(logoImage);
+  }
   fields.forEach(id => $(id).addEventListener("input", updatePreview));
   updatePreview(); renderHistory();
 }

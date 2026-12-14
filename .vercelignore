@@ -1,0 +1,7 @@
+.git
+.vercel
+.env*
+.github
+dist
+node_modules
+supabase

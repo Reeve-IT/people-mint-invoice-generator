@@ -11,7 +11,7 @@
   <header class="topbar">
     <div class="brand">
       <div class="brand-mark">PM</div>
-      <div><strong>People-Mint</strong><span>HR Consulting Services</span></div>
+      <div><strong id="companyNameHeader">People-Mint HR Consulting Services</strong><span id="companyTaglineHeader">HR Consulting Services</span></div>
     </div>
     <div class="topbar-right"><span class="status-dot"></span> Invoice workspace</div>
   </header>
@@ -92,7 +92,7 @@
           <div class="invoice-top">
             <div class="invoice-brand">
               <div class="invoice-logo" id="logoArea">PM</div>
-              <div><div class="invoice-company" id="previewCompanyName">People-Mint</div><div class="invoice-tagline">HR Consulting Services</div></div>
+              <div><div class="invoice-company" id="previewCompanyName">People-Mint HR Consulting Services</div><div class="invoice-tagline" id="previewInvoiceTagline">HR Consulting Services</div></div>
             </div>
             <div class="company-contact" id="companyContactPreview"></div>
           </div>
@@ -124,12 +124,33 @@
           <div class="amount-words"><span>AMOUNT IN WORDS</span><p id="previewAmountWords">—</p></div>
           <div class="notes-block" id="previewNotesBlock"><span>NOTES</span><p id="previewNotes"></p></div>
           <div class="invoice-footer">
-            <div><strong>Payment details</strong><p id="previewBankDetails">Payment / bank details can be added in the company settings.</p></div>
-            <div class="signature"><div class="signature-space"></div><strong id="previewSignatory">Authorised Signatory</strong><span>For <span id="previewFooterCompany">People-Mint</span></span></div>
+            <div class="invoice-footer-main">
+              <section class="footer-company-details">
+                <h3>Company details</h3>
+                <dl>
+                  <div><dt>GSTIN/UIN</dt><dd id="previewCompanyGstin">—</dd></div>
+                  <div><dt>PAN No.</dt><dd id="previewCompanyPan">—</dd></div>
+                  <div><dt>MSME No.</dt><dd id="previewCompanyMsme">—</dd></div>
+                  <div><dt>State Code</dt><dd id="previewStateCode">—</dd></div>
+                  <div><dt>LUT No.</dt><dd id="previewLut">—</dd></div>
+                  <div><dt>From (City)</dt><dd id="previewCompanyCity">—</dd></div>
+                </dl>
+              </section>
+              <section class="signature">
+                <strong class="signature-company">For <span id="previewFooterCompany">People-Mint</span></strong>
+                <div class="signature-space"><img id="previewStampImage" class="signature-stamp" alt="" hidden></div>
+                <strong id="previewSignatory">Authorised Signatory</strong>
+                <span id="previewSignatoryDesignation" hidden></span>
+              </section>
+            </div>
+            <div class="payment-details">
+              <p><strong>For Payment (Cheque):</strong> In favor of <span id="previewBeneficiary">—</span></p>
+              <p><strong>Bank Details:</strong> <span id="previewBankDetails">—</span></p>
+            </div>
           </div>
           <div class="footer-strip">Thank you for your business.</div>
         </article>
-        <p class="preview-help">Tip: use “Download PDF” and choose “Save as PDF” in the print dialog. The downloaded PDF will not include the form or dashboard.</p>
+        <p class="preview-help">Tip: use “Download PDF” and choose “Save as PDF” in the print dialog. In the print dialog’s More settings, turn off “Headers and footers” to remove the browser URL, date and page details. The PDF will not include the form or dashboard.</p>
       </section>
     </div>
 
@@ -137,7 +158,7 @@
       <div class="panel-heading"><div><p class="eyebrow">LOCAL RECORDS</p><h2>Saved invoices</h2></div><span class="muted">Stored in this browser only</span></div>
       <div id="historyList" class="history-list"><p class="empty-state">No saved invoices yet.</p></div>
     </section>
-    <footer class="app-footer">People-Mint Invoice Generator <span>•</span> Prototype</footer>
+    <footer class="app-footer"><span id="appFooterCompanyName">People-Mint</span> Invoice Generator <span>•</span> Prototype</footer>
   </main>
   <script src="config.js"></script>
   <script src="script.js"></script>
