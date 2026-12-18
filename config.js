@@ -11,7 +11,7 @@ const COMPANY_CONFIG = {
 
   // 2. COMPANY ADDRESS
   address: "Ludrick Stop, Nalasopara, Vasai Virar, Palghar,pin-401304", // Optional company address shown in the invoice contact area.
-  city: "", // Optional city shown separately in the company details section.
+  city: "Mumbai", // Optional city shown separately in the company details section.
 
   // 3. GST AND OTHER REGISTRATION DETAILS
   gstin: "", // Optional company GSTIN; leave blank if not applicable.
